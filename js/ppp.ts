@@ -51,6 +51,25 @@ function calculatePPP() : void {
 }
 
 /**
+ * Swaps the source and target countries, carrying the output over as the new input
+ */
+function swapCountries() : void {
+    const sourceCountry: string = $('#sourceCountry').val() as string
+    const output: string = $('#output').val() as string
+
+    $('#sourceCountry').val($('#targetCountry').val() as string)
+    $('#targetCountry').val(sourceCountry)
+    // select2 renders from a change event
+    $('#sourceCountry, #targetCountry').trigger('change.select2')
+
+    if (output) {
+        $('#sourceAmount').val(output)
+    }
+
+    calculatePPP()
+}
+
+/**
  * Calculates the resulting salary given the current input salary
  */
 function updateTargetAmount() : void {
